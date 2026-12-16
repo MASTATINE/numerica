@@ -3,7 +3,8 @@ const products = [
   { id: 2, name: "Mini-imprimante photo portable", description: "Imprimante compacte avec connexion sans fil pour vos impressions mobiles.", price: 30000, icon: "✦", image: "images/mini-imprimante.jfif" },
   { id: 3, name: "Consultation personnalisée", description: "Une session dédiée pour analyser votre besoin et définir les prochaines étapes.", price: 45000, icon: "◉", image: "images/consultation.jfif" },
   { id: 4, name: "Imprimante tatouage thermique", description: "Imprimante thermique dédiée à la création de tatouages temporaires.", price: 45000, icon: "●", image: "images/imprimante-tatouage-thermique.avif" },
-  { id: 5, name: "Imprimante de pochoir thermique portable", description: "Machine portable de transfert pour imprimer des pochoirs de tatouage.", price: 60000, icon: "◆", image: "images/imprimante-pochoir-tatouage.webp" }
+  { id: 5, name: "Imprimante de pochoir thermique portable", description: "Machine portable de transfert pour imprimer des pochoirs de tatouage.", price: 60000, icon: "◆", image: "images/imprimante-pochoir-tatouage.webp" },
+  { id: 6, name: "Appareil photo numérique compact", description: "Appareil photo numérique compact et facile à utiliser.", price: 7000, icon: "◉", image: "images/appareil-photo-compact.jpg" }
 ];
 
 const cart = [];
