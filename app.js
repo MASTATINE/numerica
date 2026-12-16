@@ -1,7 +1,7 @@
 const products = [
-  { id: 1, name: "Kit de démarrage digital", description: "Une base pratique pour lancer et structurer votre projet numérique.", price: 15000, icon: "◆" },
-  { id: 2, name: "Pack identité digitale", description: "Logo, visuels essentiels et conseils pour créer une présence cohérente.", price: 25000, icon: "✦" },
-  { id: 3, name: "Consultation personnalisée", description: "Une session dédiée pour analyser votre besoin et définir les prochaines étapes.", price: 10000, icon: "◉" }
+  { id: 1, name: "Imprimante thermique portable A4", description: "Imprimante compacte pour vos documents, notes et impressions en déplacement.", price: 30000, icon: "◆", image: "images/imprimante-a4.jpg" },
+  { id: 2, name: "Mini-imprimante photo portable", description: "Imprimante compacte avec connexion sans fil pour vos impressions mobiles.", price: 30000, icon: "✦", image: "images/mini-imprimante.jfif" },
+  { id: 3, name: "Consultation personnalisée", description: "Une session dédiée pour analyser votre besoin et définir les prochaines étapes.", price: 10000, icon: "◉", image: "images/consultation.jfif" }
 ];
 
 const cart = [];
@@ -14,7 +14,9 @@ const formatPrice = (price) => new Intl.NumberFormat("fr-FR").format(price) + " 
 function renderProducts() {
   productGrid.innerHTML = products.map((product) => `
     <article class="product-card">
-      <div class="product-image" aria-hidden="true">${product.icon}</div>
+      <div class="product-image" aria-hidden="true">
+        ${product.image ? `<img src="${product.image}" alt="${product.name}" />` : product.icon}
+      </div>
       <div class="product-info">
         <h3>${product.name}</h3>
         <p>${product.description}</p>
@@ -35,7 +37,9 @@ function renderCart() {
   } else {
     cartItems.innerHTML = cart.map((product, index) => `
       <div class="cart-item">
-        <div class="cart-item-icon">${product.icon}</div>
+        <div class="cart-item-icon">
+          ${product.image ? `<img src="${product.image}" alt="" />` : product.icon}
+        </div>
         <div><h4>${product.name}</h4><p>${formatPrice(product.price)}</p></div>
         <button class="remove-item" type="button" data-index="${index}" aria-label="Retirer ${product.name}">×</button>
       </div>
