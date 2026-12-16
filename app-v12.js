@@ -14,7 +14,8 @@ const products = [
   { id: 13, name: "PC portable HP 15s Core i5", description: "Processeur Intel Core i5, 8 Go de RAM et SSD de 256 Go.", price: 450000, icon: "▣", image: "images/ordinateur-portable-hp.jpg" },
   { id: 14, name: "PC portable HP 15-fq0008nia", description: "Intel Celeron, 8 Go de RAM, SSD 512 Go, écran 15,6 pouces et Windows 11.", price: 250000, icon: "▣", image: "images/hp-15-fq0008nia.avif" },
   { id: 15, name: "HP ProBook 450 G6 d’occasion", description: "Processeur Intel Core i5, 8 Go de RAM et SSD de 256 Go. Ordinateur d’occasion.", price: 250000, icon: "▣", image: "images/hp-probook-450-g6-occasion.jpg" },
-  { id: 16, name: "PC portable Intel Core i5-1035G1", description: "Processeur Intel Core i5 de 10e génération et 16 Go de RAM.", price: 600000, icon: "▣", image: "images/laptop-core-i5-1035g1-16gb.webp" }
+  { id: 16, name: "PC portable Intel Core i5-1035G1", description: "Processeur Intel Core i5 de 10e génération et 16 Go de RAM.", price: 600000, icon: "▣", image: "images/laptop-core-i5-1035g1-16gb.webp" },
+  { id: 17, name: "Lenovo ThinkBook 14", description: "Ordinateur portable fin et léger, avec charnière ouvrant jusqu’à 180°.", price: 500000, icon: "▣", image: "images/thinkbook14-front.jpeg", gallery: ["images/thinkbook14-front.jpeg", "images/thinkbook14-hinge.jpeg", "images/thinkbook14-ports.jpeg"] }
 ];
 
 const cart = [];
@@ -27,8 +28,8 @@ const formatPrice = (price) => new Intl.NumberFormat("fr-FR").format(price) + " 
 function renderProducts() {
   productGrid.innerHTML = products.map((product) => `
     <article class="product-card">
-      <div class="product-image" aria-hidden="true">
-        ${product.image ? `<img src="${product.image}" alt="${product.name}" />` : product.icon}
+      <div class="product-image${product.gallery ? " product-gallery" : ""}" aria-hidden="true">
+        ${product.gallery ? product.gallery.map((image) => `<img src="${image}" alt="" loading="lazy" />`).join("") : product.image ? `<img src="${product.image}" alt="${product.name}" loading="lazy" />` : product.icon}
       </div>
       <div class="product-info">
         <h3>${product.name}</h3>

@@ -182,6 +182,8 @@ h1 em { color: var(--violet); font-style: normal; }
 .product-card { background: white; border-radius: 24px; padding: 14px 14px 20px; }
 .product-image { height: 230px; border-radius: 16px; display: grid; place-items: center; background: #eeeaff; font-size: 74px; overflow: hidden; }
 .product-image img { width: 100%; height: 100%; display: block; object-fit: contain; padding: 8px; mix-blend-mode: multiply; border-radius: 16px; }
+.product-image.product-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 6px; }
+.product-image.product-gallery img { min-width: 0; padding: 2px; }
 .product-info { padding: 18px 8px 0; }
 .product-info h3 { margin: 0 0 7px; font-family: "Manrope", sans-serif; }
 .product-info p { min-height: 44px; margin: 0 0 18px; color: var(--muted); font-size: 14px; }
