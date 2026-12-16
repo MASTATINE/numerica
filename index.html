@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Numerica - produits numériques et services professionnels" />
+    <title>Numerica | Produits numériques & services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="#" aria-label="Accueil Numerica">
+        <span class="brand-mark">N</span>
+        <span>numerica</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#boutique">Boutique</a>
+        <a href="#services">Services</a>
+        <a href="#apropos">À propos</a>
+      </nav>
+      <button class="cart-button" id="cartButton" type="button" aria-label="Voir le panier">
+        <span>Panier</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Services numériques</p>
+          <h1>Vos idées deviennent des <em>solutions concrètes.</em></h1>
+          <p class="hero-text">Conception, stratégie et ressources digitales pour faire avancer vos projets.</p>
+          <a class="primary-button" href="#boutique">Découvrir la boutique <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-art" aria-label="Illustration numérique">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="showcase-card">
+            <div class="showcase-icon">✦</div>
+            <span>Solutions digitales</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Points forts">
+        <div><strong>Simple</strong><span>Des offres claires</span></div>
+        <div><strong>Rapide</strong><span>Une réponse WhatsApp</span></div>
+        <div><strong>Sur mesure</strong><span>Adapté à vos besoins</span></div>
+      </section>
+
+      <section class="shop-section" id="boutique">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Notre catalogue</p>
+            <h2>Nos offres</h2>
+          </div>
+          <p>Choisissez une offre et contactez-nous pour finaliser votre commande.</p>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <section class="service-banner" id="services">
+        <p class="eyebrow">Besoin d’autre chose ?</p>
+        <h2>Parlons de votre projet.</h2>
+        <a class="whatsapp-button" id="customProjectLink" href="https://wa.me/2250797134342" target="_blank" rel="noopener">Contacter sur WhatsApp</a>
+      </section>
+
+      <section class="about" id="apropos">
+        <p class="eyebrow">À propos</p>
+        <h2>Une boutique digitale pensée pour vous.</h2>
+        <p>Numerica vous accompagne avec des solutions simples, utiles et adaptées à vos objectifs.</p>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand brand-footer" href="#"><span class="brand-mark">N</span><span>numerica</span></a>
+      <p>© <span id="year"></span> Numerica. Tous droits réservés.</p>
+    </footer>
+
+    <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+      <div class="cart-header">
+        <h2>Votre panier</h2>
+        <button id="closeCart" type="button" aria-label="Fermer">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="cart-total"><span>Total</span><strong id="cartTotal">0 FCFA</strong></div>
+        <button class="checkout-button" id="checkoutButton" type="button">Commander sur WhatsApp</button>
+      </div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
