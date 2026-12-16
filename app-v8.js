@@ -12,7 +12,8 @@ const products = [
   { id: 11, name: "Appareil photo Sony Cyber-shot W830", description: "Appareil photo compact Sony avec zoom optique 8x et capteur 20,1 mégapixels.", price: 45000, icon: "◉", image: "images/sony-cybershot-w830.jpg" },
   { id: 12, name: "Appareil photo numérique avec écran orientable", description: "Caméra numérique avec écran rabattable pour cadrer facilement vos photos et vidéos.", price: 45000, icon: "◉", image: "images/appareil-photo-ecran-orientable.jpg" },
   { id: 13, name: "PC portable HP 15s Core i5", description: "Processeur Intel Core i5, 8 Go de RAM et SSD de 256 Go.", price: 450000, icon: "▣", image: "images/ordinateur-portable-hp.jpg" },
-  { id: 14, name: "PC portable HP 15-fq0008nia", description: "Intel Celeron, 8 Go de RAM, SSD 512 Go, écran 15,6 pouces et Windows 11.", price: 250000, icon: "▣", image: "images/hp-15-fq0008nia.avif" }
+  { id: 14, name: "PC portable HP 15-fq0008nia", description: "Intel Celeron, 8 Go de RAM, SSD 512 Go, écran 15,6 pouces et Windows 11.", price: 250000, icon: "▣", image: "images/hp-15-fq0008nia.avif" },
+  { id: 15, name: "HP ProBook 450 G6 d’occasion", description: "Processeur Intel Core i5, 8 Go de RAM et SSD de 256 Go. Ordinateur d’occasion.", price: 250000, icon: "▣", image: "images/hp-probook-450-g6-occasion.jpg" }
 ];
 
 const cart = [];
