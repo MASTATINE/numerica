@@ -16,7 +16,8 @@ const products = [
   { id: 15, name: "HP ProBook 450 G6 d’occasion", description: "Processeur Intel Core i5, 8 Go de RAM et SSD de 256 Go. Ordinateur d’occasion.", price: 250000, icon: "▣", image: "images/hp-probook-450-g6-occasion.jpg" },
   { id: 16, name: "PC portable Intel Core i5-1035G1", description: "Processeur Intel Core i5 de 10e génération et 16 Go de RAM.", price: 600000, icon: "▣", image: "images/laptop-core-i5-1035g1-16gb.webp" },
   { id: 17, name: "Lenovo ThinkBook 14", description: "Ordinateur portable fin et léger, avec charnière ouvrant jusqu’à 180°.", price: 500000, icon: "▣", image: "images/thinkbook14-front.jpeg", gallery: ["images/thinkbook14-front.jpeg", "images/thinkbook14-hinge.jpeg", "images/thinkbook14-ports.jpeg"] },
-  { id: 18, name: "HP 440 G4 d’occasion", description: "Processeur Intel Core i5 de 7e génération, 8 Go de RAM et SSD de 256 Go. Idéal pour le bureau et les affaires.", price: 150000, icon: "▣", image: "images/hp-440-g4-occasion.jpg" }
+  { id: 18, name: "HP 440 G4 d’occasion", description: "Processeur Intel Core i5 de 7e génération, 8 Go de RAM et SSD de 256 Go. Idéal pour le bureau et les affaires.", price: 150000, icon: "▣", image: "images/hp-440-g4-occasion.jpg" },
+  { id: 19, name: "HP EliteBook 840 G3 — 14 pouces", description: "Ordinateur professionnel avec processeur Intel Core i5 ou i7 de 6e génération.", price: 90000, icon: "▣", image: "images/hp-elitebook-840-g3.jpg" }
 ];
 
 const cart = [];
