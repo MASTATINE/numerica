@@ -2,7 +2,7 @@ const products = [
   { id: 1, name: "Imprimante thermique portable A4", description: "Imprimante compacte pour vos documents, notes et impressions en déplacement.", price: 30000, icon: "◆", image: "images/imprimante-a4.jpg" },
   { id: 2, name: "Mini-imprimante photo portable", description: "Imprimante compacte avec connexion sans fil pour vos impressions mobiles.", price: 30000, icon: "✦", image: "images/mini-imprimante.jfif" },
   { id: 3, name: "Consultation personnalisée", description: "Une session dédiée pour analyser votre besoin et définir les prochaines étapes.", price: 45000, icon: "◉", image: "images/consultation.jfif" },
-  { id: 4, name: "Imprimante portable pour tatouages temporaires", description: "Imprimante portable pour créer facilement des tatouages temporaires.", price: 45000, icon: "●", image: "images/imprimante-tatouage-temporaire.jpg" }
+  { id: 4, name: "Imprimante tatouage thermique", description: "Imprimante thermique dédiée à la création de tatouages temporaires.", price: 45000, icon: "●", image: "images/imprimante-tatouage-thermique.avif" }
 ];
 
 const cart = [];
