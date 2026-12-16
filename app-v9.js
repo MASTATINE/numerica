@@ -1,0 +1,106 @@
+const products = [
+  { id: 1, name: "Imprimante thermique portable A4", description: "Imprimante compacte pour vos documents, notes et impressions en déplacement.", price: 30000, icon: "◆", image: "images/imprimante-a4.jpg" },
+  { id: 2, name: "Mini-imprimante photo portable", description: "Imprimante compacte avec connexion sans fil pour vos impressions mobiles.", price: 30000, icon: "✦", image: "images/mini-imprimante.jfif" },
+  { id: 3, name: "Consultation personnalisée", description: "Une session dédiée pour analyser votre besoin et définir les prochaines étapes.", price: 45000, icon: "◉", image: "images/consultation.jfif" },
+  { id: 4, name: "Imprimante tatouage thermique", description: "Imprimante thermique dédiée à la création de tatouages temporaires.", price: 45000, icon: "●", image: "images/imprimante-tatouage-thermique.avif" },
+  { id: 5, name: "Imprimante de pochoir thermique portable", description: "Machine portable de transfert pour imprimer des pochoirs de tatouage.", price: 60000, icon: "◆", image: "images/imprimante-pochoir-tatouage.webp" },
+  { id: 6, name: "Appareil photo numérique compact", description: "Appareil photo numérique compact et facile à utiliser.", price: 7000, icon: "◉", image: "images/appareil-photo-compact.jpg" },
+  { id: 7, name: "Appareil photo Sony RX100 VII", description: "Appareil photo compact Sony avec objectif Zeiss et écran orientable.", price: 450000, icon: "◉", image: "images/sony-rx100-vii.jpg" },
+  { id: 8, name: "Caméra numérique avec microphone", description: "Caméra numérique compacte avec microphone intégré pour filmer et enregistrer le son.", price: 50000, icon: "◉", image: "images/camera-microphone.jpg" },
+  { id: 9, name: "Appareil photo Canon SX740 HS", description: "Appareil photo compact Canon avec zoom optique 40x.", price: 80000, icon: "◉", image: "images/canon-sx740-hs.jpg" },
+  { id: 10, name: "Appareil photo Canon EOS 5D Mark IV", description: "Appareil photo reflex numérique Canon EOS 5D Mark IV.", price: 70000, icon: "◉", image: "images/canon-eos-5d-mark-iv.png" },
+  { id: 11, name: "Appareil photo Sony Cyber-shot W830", description: "Appareil photo compact Sony avec zoom optique 8x et capteur 20,1 mégapixels.", price: 45000, icon: "◉", image: "images/sony-cybershot-w830.jpg" },
+  { id: 12, name: "Appareil photo numérique avec écran orientable", description: "Caméra numérique avec écran rabattable pour cadrer facilement vos photos et vidéos.", price: 45000, icon: "◉", image: "images/appareil-photo-ecran-orientable.jpg" },
+  { id: 13, name: "PC portable HP 15s Core i5", description: "Processeur Intel Core i5, 8 Go de RAM et SSD de 256 Go.", price: 450000, icon: "▣", image: "images/ordinateur-portable-hp.jpg" }
+];
+
+const cart = [];
+const productGrid = document.getElementById("productGrid");
+const cartPanel = document.getElementById("cartPanel");
+const overlay = document.getElementById("overlay");
+
+const formatPrice = (price) => new Intl.NumberFormat("fr-FR").format(price) + " FCFA";
+
+function renderProducts() {
+  productGrid.innerHTML = products.map((product) => `
+    <article class="product-card">
+      <div class="product-image" aria-hidden="true">
+        ${product.image ? `<img src="${product.image}" alt="${product.name}" />` : product.icon}
+      </div>
+      <div class="product-info">
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+        <div class="product-footer">
+          <span class="price">${formatPrice(product.price)}</span>
+          <button class="add-button" type="button" data-id="${product.id}">Ajouter</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderCart() {
+  document.getElementById("cartCount").textContent = cart.length;
+  const cartItems = document.getElementById("cartItems");
+  if (!cart.length) {
+    cartItems.innerHTML = '<p class="empty-cart">Votre panier est vide.</p>';
+  } else {
+    cartItems.innerHTML = cart.map((product, index) => `
+      <div class="cart-item">
+        <div class="cart-item-icon">
+          ${product.image ? `<img src="${product.image}" alt="" />` : product.icon}
+        </div>
+        <div><h4>${product.name}</h4><p>${formatPrice(product.price)}</p></div>
+        <button class="remove-item" type="button" data-index="${index}" aria-label="Retirer ${product.name}">×</button>
+      </div>
+    `).join("");
+  }
+  document.getElementById("cartTotal").textContent = formatPrice(cart.reduce((sum, product) => sum + product.price, 0));
+}
+
+function openCart() {
+  cartPanel.classList.add("open");
+  overlay.classList.add("open");
+  cartPanel.setAttribute("aria-hidden", "false");
+}
+
+function closeCart() {
+  cartPanel.classList.remove("open");
+  overlay.classList.remove("open");
+  cartPanel.setAttribute("aria-hidden", "true");
+}
+
+productGrid.addEventListener("click", (event) => {
+  const button = event.target.closest(".add-button");
+  if (!button) return;
+  const product = products.find((item) => item.id === Number(button.dataset.id));
+  cart.push(product);
+  renderCart();
+  openCart();
+});
+
+document.getElementById("cartItems").addEventListener("click", (event) => {
+  const button = event.target.closest(".remove-item");
+  if (!button) return;
+  cart.splice(Number(button.dataset.index), 1);
+  renderCart();
+});
+
+document.getElementById("cartButton").addEventListener("click", openCart);
+document.getElementById("closeCart").addEventListener("click", closeCart);
+overlay.addEventListener("click", closeCart);
+
+document.getElementById("checkoutButton").addEventListener("click", () => {
+  if (!cart.length) {
+    alert("Votre panier est vide.");
+    return;
+  }
+  const items = cart.map((product) => `- ${product.name} : ${formatPrice(product.price)}`).join("%0A");
+  const total = formatPrice(cart.reduce((sum, product) => sum + product.price, 0));
+  const message = `Bonjour Numerica,%0AJe souhaite commander :%0A${items}%0A%0ATotal : ${encodeURIComponent(total)}`;
+  window.open(`https://wa.me/2250797134342?text=${message}`, "_blank", "noopener");
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderProducts();
+renderCart();
