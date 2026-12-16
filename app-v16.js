@@ -18,7 +18,8 @@ const products = [
   { id: 17, name: "Lenovo ThinkBook 14", description: "Ordinateur portable fin et léger, avec charnière ouvrant jusqu’à 180°.", price: 500000, icon: "▣", image: "images/thinkbook14-front.jpeg", gallery: ["images/thinkbook14-front.jpeg", "images/thinkbook14-hinge.jpeg", "images/thinkbook14-ports.jpeg"] },
   { id: 18, name: "HP 440 G4 d’occasion", description: "Processeur Intel Core i5 de 7e génération, 8 Go de RAM et SSD de 256 Go. Idéal pour le bureau et les affaires.", price: 150000, icon: "▣", image: "images/hp-440-g4-occasion.jpg" },
   { id: 19, name: "HP EliteBook 840 G3 — 14 pouces", description: "Ordinateur professionnel avec processeur Intel Core i5 ou i7 de 6e génération.", price: 90000, icon: "▣", image: "images/hp-elitebook-840-g3.jpg" },
-  { id: 20, name: "Lenovo ThinkPad X201 d’occasion", description: "Ordinateur portable Core i5 avec écran 12 pouces, en état proche du neuf. Idéal pour le bureau, les études et les professionnels.", price: 90000, icon: "▣", image: "images/lenovo-thinkpad-x201-occasion.jpg" }
+  { id: 20, name: "Lenovo ThinkPad X201 d’occasion", description: "Ordinateur portable Core i5 avec écran 12 pouces, en état proche du neuf. Idéal pour le bureau, les études et les professionnels.", price: 90000, icon: "▣", image: "images/lenovo-thinkpad-x201-occasion.jpg" },
+  { id: 21, name: "Ordinateur portable 15 pouces Intel Core i5", description: "Écran 15 pouces, processeur Intel Core i5, 8 Go de RAM, SSD 128 Go et Windows 10.", price: 150000, icon: "▣", image: "images/ordinateur-portable-15-bleu-rose.jpeg", gallery: ["images/ordinateur-portable-15-bleu-rose.jpeg", "images/ordinateur-portable-15-blanc.jpeg", "images/ordinateur-portable-15-argent.jpeg"] }
 ];
 
 const cart = [];
