@@ -26,13 +26,14 @@ const products = [
 
 const cart = [];
 const productGrid = document.getElementById("productGrid");
+const applianceGrid = document.getElementById("applianceGrid");
 const cartPanel = document.getElementById("cartPanel");
 const overlay = document.getElementById("overlay");
 
 const formatPrice = (price) => new Intl.NumberFormat("fr-FR").format(price) + " FCFA";
 
-function renderProducts() {
-  productGrid.innerHTML = products.map((product) => `
+function renderProductCards(category) {
+  return products.filter((product) => product.category === category).map((product) => `
     <article class="product-card">
       <div class="product-image${product.gallery ? " product-gallery" : ""}" aria-hidden="true">
         ${product.gallery ? product.gallery.map((image) => `<img src="${image}" alt="" loading="lazy" />`).join("") : product.image ? `<img src="${product.image}" alt="${product.name}" loading="lazy" />` : product.icon}
@@ -47,6 +48,11 @@ function renderProducts() {
       </div>
     </article>
   `).join("");
+}
+
+function renderProducts() {
+  productGrid.innerHTML = renderProductCards(undefined);
+  applianceGrid.innerHTML = renderProductCards("electromenager");
 }
 
 function renderCart() {
@@ -80,14 +86,18 @@ function closeCart() {
   cartPanel.setAttribute("aria-hidden", "true");
 }
 
-productGrid.addEventListener("click", (event) => {
+function handleProductGridClick(event) {
   const button = event.target.closest(".add-button");
   if (!button) return;
   const product = products.find((item) => item.id === Number(button.dataset.id));
+  if (!product) return;
   cart.push(product);
   renderCart();
   openCart();
-});
+}
+
+productGrid.addEventListener("click", handleProductGridClick);
+applianceGrid.addEventListener("click", handleProductGridClick);
 
 document.getElementById("cartItems").addEventListener("click", (event) => {
   const button = event.target.closest(".remove-item");
