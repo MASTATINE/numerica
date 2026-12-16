@@ -10,7 +10,8 @@ const products = [
   { id: 9, name: "Appareil photo Canon SX740 HS", description: "Appareil photo compact Canon avec zoom optique 40x.", price: 80000, icon: "◉", image: "images/canon-sx740-hs.jpg" },
   { id: 10, name: "Appareil photo Canon EOS 5D Mark IV", description: "Appareil photo reflex numérique Canon EOS 5D Mark IV.", price: 70000, icon: "◉", image: "images/canon-eos-5d-mark-iv.png" },
   { id: 11, name: "Appareil photo Sony Cyber-shot W830", description: "Appareil photo compact Sony avec zoom optique 8x et capteur 20,1 mégapixels.", price: 45000, icon: "◉", image: "images/sony-cybershot-w830.jpg" },
-  { id: 12, name: "Appareil photo numérique avec écran orientable", description: "Caméra numérique avec écran rabattable pour cadrer facilement vos photos et vidéos.", price: 45000, icon: "◉", image: "images/appareil-photo-ecran-orientable.jpg" }
+  { id: 12, name: "Appareil photo numérique avec écran orientable", description: "Caméra numérique avec écran rabattable pour cadrer facilement vos photos et vidéos.", price: 45000, icon: "◉", image: "images/appareil-photo-ecran-orientable.jpg" },
+  { id: 13, name: "Ordinateur portable HP", description: "Ordinateur portable HP au design fin et élégant.", price: 450000, icon: "▣", image: "images/ordinateur-portable-hp.jpg" }
 ];
 
 const cart = [];
